@@ -1,6 +1,6 @@
 # 🌅 Final Project
 ## project structure from Professor Madeline
-
+### Template file from Hackathon02.md 
 This repository of code gives the file structure you need in order to code with `raylib` and use Github Codespaces for this hackathon.
 
 First read through the code here. There are some kinds of files we have not seen before in this class:
