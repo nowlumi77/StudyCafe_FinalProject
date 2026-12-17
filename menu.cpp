@@ -16,6 +16,14 @@ bool Menu::GetConversationBoxStatus(){
     return IsConvBoxOpen;
 }
 
+/*
+ For finding exact coordinates of the counter from the image I had used Chatgpt
+ Question asked: What's the coordinates of the circle place in the image? "I uploaded the background image to find get almost accurate points"
+ openAI generated me: 
+    {320,450,920,220} --> as I strictly mentioned to keep texts as short as possible
+This chat focused only on finding cooridinate points
+
+*/
 void Menu::conversationBox(){
 
     DrawRectangle(320,400,900,220,PINK);

@@ -11,10 +11,12 @@ int main() {
    InitWindow(screenWidth, screenHeight, "Welcome to Study Cafe");
    SetTargetFPS(60);
    
-   Game game;
+   Game game; 
+   /* Created an object of class Game to use functions from Game Class
+    Game class made to make main.cpp file easy to read and follow */
    game.backGroundImage();
    while(!WindowShouldClose()){
-   game.update();
+   game.update(); // calling update function to keep the game running
    }
    game.unloadImage();
    CloseWindow();

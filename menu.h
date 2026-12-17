@@ -31,7 +31,6 @@ It generated:
 3. If conversationOpen is true, call m.conversationBox().
 4. Since the Boolean stays true, the box keeps drawing every frame."
 
-
 */
 
 

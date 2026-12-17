@@ -8,6 +8,16 @@ Player::Player(){
     playerY = 940;
 }
 
+/*
+ For finding exact coordinates of the counter from the image I had used Chatgpt
+ Question asked: What's the coordinates of the white circle in the image? "I uploaded the background image with circle to find get almost accurate points"
+ openAI generated me: 
+    {940,940} --> as I strictly mentioned to keep texts as short as possible
+    This chat focused only on finding cooridinate points
+
+
+*/
+
 int Player::GetPlayerX(){
     return playerX; // get current value of circle as where it's in now
 }
