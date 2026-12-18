@@ -11,14 +11,22 @@ class Menu{
     private:
     string name;
     bool IsConvBoxOpen = false;
+    int dialogueIndex = 0;
+    int playerChoiceOfDialogue = 0;
+    double startTime = 0.0;
+    double currentTime = 0.0;
+    double elapsedTime = 0.0;
+    
 
    
     public:
-    int dialogueIndex = 0;
     void conversationBox(); // where text based conversation takes place
     void OpenConversation(); // change false --> true
     void CloseConversation();
     bool GetConversationBoxStatus(); // get the current value 
+    void DrawRectangleWindow();
+    void startConversation();
+    
     
 };
 /*

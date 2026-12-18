@@ -1,5 +1,6 @@
 #include <iostream>
 #include<unistd.h>
+#include "assets.h"
 #include "raylib.h"
 #include "menu.h"
 using namespace std;
@@ -16,36 +17,112 @@ bool Menu::GetConversationBoxStatus(){
     return IsConvBoxOpen;
 }
 
+void Menu::startConversation(){
+
+    DrawText("Press C to start conversation", 940, 495, 20, WHITE);
+          if(IsKeyPressed(KEY_C)){
+                OpenConversation();
+          }
+          if(GetConversationBoxStatus()){
+                conversationBox();
+          }
+}
+
+void Menu::DrawRectangleWindow(){
+    Rectangle window = {250,650,1050,250};
+    DrawRectangleRounded(window, 0.15,10,CREAM);
+    // the purpose of this function to draw a rounded rectangle window to start conversation
+}
 /*
  For finding exact coordinates of the counter from the image I had used Chatgpt
  Question asked: What's the coordinates of the circle place in the image? "I uploaded the background image to find get almost accurate points"
  openAI generated me: 
     {320,450,920,220} --> as I strictly mentioned to keep texts as short as possible
-This chat focused only on finding cooridinate points
+    This chat focused only on finding cooridinate points
 
 */
 void Menu::conversationBox(){
+    
 
-    DrawRectangle(320,400,900,220,PINK);
-    DrawText("Barista:  Welcome to our cafe! How are you doing today?", 340, 430, 25, WHITE);
-    DrawText("Press Enter to Continue OR Backspace to Exit", 810, 590, 18, WHITE);
+    DrawRectangleWindow();
+
+    if(dialogueIndex == 0){
+        DrawText("Barista:  Welcome to our cafe! How are you doing today?", 260, 660, 28, LATTE);
+        DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
+    }
+    
     if(IsKeyPressed(KEY_ENTER)){
         dialogueIndex++;
     }
-    if(GetConversationBoxStatus() && dialogueIndex >= 1){
-        DrawText("Customer:  I am good. Thank you!", 340, 460, 25, WHITE);
-    }
-    if(GetConversationBoxStatus() && dialogueIndex >= 2){
-    DrawText("Barista:  What would you like to order today?", 340, 490, 25, WHITE);
+
+    if(dialogueIndex == 1){
+    DrawText("Choose a Choice or Press Backspace to Exit", 260, 660, 28, LATTE);
+    DrawText("Press 1 -> I am good, thanks!", 260, 690, 28, LATTE);
+    DrawText("Press 2 -> I am okay.", 260, 720, 28, LATTE);
+    DrawText("Press 3 -> I am not feeling well", 260, 750, 28, LATTE);
+    DrawText("Press any Number to Continue OR Backspace to Exit",750,875,20,LATTE);
     }
 
+    if(IsKeyPressed(KEY_ONE)){
+        playerChoiceOfDialogue = 1; 
+    }
+    else if(IsKeyPressed(KEY_TWO)){
+        playerChoiceOfDialogue = 2;
+
+    }
+    else if(IsKeyPressed(KEY_THREE)){
+        playerChoiceOfDialogue = 3; 
+    }
+    
+    if(playerChoiceOfDialogue == 1 && dialogueIndex == 1){
+        DrawText("Customer:  I am good. Thanks!", 260, 660, 28, LATTE);
+        DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
+        dialogueIndex++;
+        
+    }
+    
+    else if(playerChoiceOfDialogue == 2 && dialogueIndex == 1){
+        DrawText("Customer:  I am okay.", 260, 660, 28, LATTE);
+        DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
+        dialogueIndex++;
+       
+    }
+    else if(playerChoiceOfDialogue == 3 && dialogueIndex == 1){
+         DrawText("Customer:  I am not feeling well.", 260, 660, 28, LATTE);
+         DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
+         dialogueIndex++;
+    }
+
+    if(dialogueIndex == 2 && playerChoiceOfDialogue == 1){
+        DrawText("Barista: That's wonderful! What would you like to order?", 260, 660, 28, LATTE);
+        DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
+    }
+
+    /*
+    else if(dialogueIndex == 2 && playerChoiceOfDialogue == 2){
+        DrawText("Barista: That's alright! What would you like to order?", 260, 660, 28, LATTE);
+        DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
+    }
+*/
+    if(IsKeyPressed(KEY_BACKSPACE)){
+        CloseConversation();
+        dialogueIndex = -1;
+
+    }
+}
+
+    /*
+    if(GetConversationBoxStatus() && dialogueIndex >= 2 && playerChoiceOfDialogue == 3){
+    DrawText("Barista: Oh, I'm sorry to hear that. I hope things get a little better for you.", 280, 460, 28, LATTE); // Dialogue has taken from chatgpt at this moment
+
+    }else if(GetConversationBoxStatus() && dialogueIndex >= 2  && (playerChoiceOfDialogue == 1 || playerChoiceOfDialogue == 2)){
+         DrawText("Barista: That's alright! What would you like to order?", 280, 460, 28, LATTE);
+    }
+    
     if(IsKeyPressed(KEY_BACKSPACE)){
         CloseConversation();
         dialogueIndex = 0;
+
     }
-    
-    
+*/
 
-
-
-}

@@ -21,15 +21,7 @@ void Game::update(){
         p1.PlayerDraw();
 
         if(c1.CheckCollision(p1)){
-          DrawText("Press C to start conversation", 940, 495, 20, WHITE);
-
-          if(IsKeyPressed(KEY_C)){
-            
-            m.OpenConversation();
-          }
-          if(m.GetConversationBoxStatus()){
-            m.conversationBox();
-          }
+          m.startConversation();    
         }
         EndDrawing();
 }
