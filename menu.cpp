@@ -29,7 +29,7 @@ void Menu::startConversation(){
 }
 
 void Menu::DrawRectangleWindow(){
-    Rectangle window = {250,650,1050,250};
+    Rectangle window = {250,650,1100,250};
     DrawRectangleRounded(window, 0.15,10,CREAM);
     // the purpose of this function to draw a rounded rectangle window to start conversation
 }
@@ -41,14 +41,23 @@ void Menu::DrawRectangleWindow(){
     This chat focused only on finding cooridinate points
 
 */
+
+void Menu::MenuBoard(){
+    Rectangle menuBoard = {1120,0,400,300};
+    DrawRectangleRounded(menuBoard, 0.15,10,CREAM);
+    DrawText("Our Menu", 1230, 10, 35, LATTE);
+    DrawText("Latte",1170,70,25,LATTE);
+    DrawText("$4.50",1410,70,25,LATTE);
+}
+
 void Menu::conversationBox(){
     
-
+    
     DrawRectangleWindow();
     /*-----------------------------------------------Stage 0 : The dialogues come with window-------------------------------------------------------------------------------------*/
     if(dialogueIndex == 0){
         DrawText("Barista:  Welcome to our cafe! How are you doing today?", 260, 660, 28, LATTE);
-        DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
+        DrawText("Enter to Continue OR Backspace to Exit", 920,875,20,LATTE);
     }
     /*--------------------------------------------------Stage 1 : Customer can choose options about their response-------------------------------------------------------------*/
     else if(dialogueIndex == 1){
@@ -56,7 +65,7 @@ void Menu::conversationBox(){
     DrawText("Press 1 -> I am good, thanks!", 260, 690, 28, LATTE);
     DrawText("Press 2 -> I am okay.", 260, 720, 28, LATTE);
     DrawText("Press 3 -> I am not feeling well", 260, 750, 28, LATTE);
-    DrawText("Press any Number to Continue OR Backspace to Exit",750,875,20,LATTE);
+    DrawText("Press any Number to Continue OR Backspace to Exit",800,875,20,LATTE);
         /*-----------------------------Customer will press either 1, 2 or 3 to continue----------------------------------------------------------------------------------*/
             if(IsKeyPressed(KEY_ONE)){
                 playerChoiceOfDialogue = 1; 
@@ -74,23 +83,24 @@ void Menu::conversationBox(){
     /*------------------------------------Customer choose an option first and it shows on the window----------------------------------------------------------------*/
     }else if(dialogueIndex == 2){
         if(playerChoiceOfDialogue == 1){
-                DrawText("Customer:  I am good. Thanks!", 260, 660, 28, LATTE);    
+                DrawText("Customer:  I am good. Thanks!", 260, 660, 28, SAGE);    
             } 
             else if(playerChoiceOfDialogue == 2){
-                DrawText("Customer:  I am okay.", 260, 660, 28, LATTE);
+                DrawText("Customer:  I am okay.", 260, 660, 28, SAGE);
             }
             else if(playerChoiceOfDialogue == 3){
-                DrawText("Customer:  I am not feeling well.", 260, 660, 28, LATTE);
+                DrawText("Customer:  I am not feeling well.", 260, 660, 28, SAGE);
             }
-            DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
+            DrawText("Enter to Continue OR Backspace to Exit", 920,875,20,LATTE);
     /*-------------------------------------------Stage 2: Barista Responds----------------------------------------------------------------------------------------*/
     }else if(dialogueIndex == 3){
         if(playerChoiceOfDialogue == 3){
-            DrawText("Barista: Oh, I'm sorry to hear that. I hope things get a little better for you.", 280, 460, 28, LATTE);
+            DrawText("Barista: Oh, I'm sorry to hear that. I hope things get a little better for you.", 260, 660, 28, LATTE);
+            DrawText("Maybe a treat can uplift you mood! What do you like to have?", 260, 690,28, LATTE);
         }else{
              DrawText("Barista: That's alright! What would you like to order?", 260, 660, 28, LATTE);
         }
-        DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
+        DrawText("Enter to Continue OR Backspace to Exit", 920,875,20,LATTE);
     }
     /*Enter button to move forward with dialogue boxes*/
     if(IsKeyPressed(KEY_ENTER)){

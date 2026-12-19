@@ -2,6 +2,7 @@
 #define MENU_H
 #include <iostream>
 #include <string>
+#include <vector>
 #include "player.h"
 #include "furniture.h"
 using namespace std;
@@ -13,10 +14,15 @@ class Menu{
     bool IsConvBoxOpen = false;
     int dialogueIndex = 0;
     int playerChoiceOfDialogue = 0;
+
     double startTime = 0.0;
     double currentTime = 0.0;
     double elapsedTime = 0.0;
-    
+    /*This portion is entirely made with the help of chatpgt as I was struggling with syntax how to read from files*/
+    string menuNames;
+    float menuPrices;
+    string customerOrder;
+    bool orderFound = false; 
 
    
     public:
@@ -26,6 +32,7 @@ class Menu{
     bool GetConversationBoxStatus(); // get the current value 
     void DrawRectangleWindow();
     void startConversation();
+    void MenuBoard();
     
     
 };
