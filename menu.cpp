@@ -45,72 +45,101 @@ void Menu::conversationBox(){
     
 
     DrawRectangleWindow();
-
+    /*-----------------------------------------------Stage 0 : The dialogues come with window-------------------------------------------------------------------------------------*/
     if(dialogueIndex == 0){
         DrawText("Barista:  Welcome to our cafe! How are you doing today?", 260, 660, 28, LATTE);
         DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
     }
-    
-    if(IsKeyPressed(KEY_ENTER)){
-        dialogueIndex++;
-    }
-
-    if(dialogueIndex == 1){
+    /*--------------------------------------------------Stage 1 : Customer can choose options about their response-------------------------------------------------------------*/
+    else if(dialogueIndex == 1){
     DrawText("Choose a Choice or Press Backspace to Exit", 260, 660, 28, LATTE);
     DrawText("Press 1 -> I am good, thanks!", 260, 690, 28, LATTE);
     DrawText("Press 2 -> I am okay.", 260, 720, 28, LATTE);
     DrawText("Press 3 -> I am not feeling well", 260, 750, 28, LATTE);
     DrawText("Press any Number to Continue OR Backspace to Exit",750,875,20,LATTE);
-    }
+        /*-----------------------------Customer will press either 1, 2 or 3 to continue----------------------------------------------------------------------------------*/
+            if(IsKeyPressed(KEY_ONE)){
+                playerChoiceOfDialogue = 1; 
+                dialogueIndex = 2;
+            }
+            else if(IsKeyPressed(KEY_TWO)){
+                playerChoiceOfDialogue = 2;
+                dialogueIndex = 2;
 
-    if(IsKeyPressed(KEY_ONE)){
-        playerChoiceOfDialogue = 1; 
-    }
-    else if(IsKeyPressed(KEY_TWO)){
-        playerChoiceOfDialogue = 2;
-
-    }
-    else if(IsKeyPressed(KEY_THREE)){
-        playerChoiceOfDialogue = 3; 
-    }
-    
-    if(playerChoiceOfDialogue == 1 && dialogueIndex == 1){
-        DrawText("Customer:  I am good. Thanks!", 260, 660, 28, LATTE);
-        DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
-        dialogueIndex++;
-        
-    }
-    
-    else if(playerChoiceOfDialogue == 2 && dialogueIndex == 1){
-        DrawText("Customer:  I am okay.", 260, 660, 28, LATTE);
-        DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
-        dialogueIndex++;
-       
-    }
-    else if(playerChoiceOfDialogue == 3 && dialogueIndex == 1){
-         DrawText("Customer:  I am not feeling well.", 260, 660, 28, LATTE);
-         DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
-         dialogueIndex++;
-    }
-
-    if(dialogueIndex == 2 && playerChoiceOfDialogue == 1){
-        DrawText("Barista: That's wonderful! What would you like to order?", 260, 660, 28, LATTE);
-        DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
-    }
-
-    /*
-    else if(dialogueIndex == 2 && playerChoiceOfDialogue == 2){
-        DrawText("Barista: That's alright! What would you like to order?", 260, 660, 28, LATTE);
+            }
+            else if(IsKeyPressed(KEY_THREE)){
+                playerChoiceOfDialogue = 3;
+                dialogueIndex = 2; 
+            }
+    /*------------------------------------Customer choose an option first and it shows on the window----------------------------------------------------------------*/
+    }else if(dialogueIndex == 2){
+        if(playerChoiceOfDialogue == 1){
+                DrawText("Customer:  I am good. Thanks!", 260, 660, 28, LATTE);    
+            } 
+            else if(playerChoiceOfDialogue == 2){
+                DrawText("Customer:  I am okay.", 260, 660, 28, LATTE);
+            }
+            else if(playerChoiceOfDialogue == 3){
+                DrawText("Customer:  I am not feeling well.", 260, 660, 28, LATTE);
+            }
+            DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
+    /*-------------------------------------------Stage 2: Barista Responds----------------------------------------------------------------------------------------*/
+    }else if(dialogueIndex == 3){
+        if(playerChoiceOfDialogue == 3){
+            DrawText("Barista: Oh, I'm sorry to hear that. I hope things get a little better for you.", 280, 460, 28, LATTE);
+        }else{
+             DrawText("Barista: That's alright! What would you like to order?", 260, 660, 28, LATTE);
+        }
         DrawText("Enter to Continue OR Backspace to Exit", 875,875,20,LATTE);
     }
-*/
+    /*Enter button to move forward with dialogue boxes*/
+    if(IsKeyPressed(KEY_ENTER)){
+        if(dialogueIndex == 0 || dialogueIndex == 2 || dialogueIndex == 3){
+            dialogueIndex++;
+        }  
+    }
+
+    /*Backspace button to remove conversation*/
     if(IsKeyPressed(KEY_BACKSPACE)){
         CloseConversation();
-        dialogueIndex = -1;
+        dialogueIndex = 0;
+        playerChoiceOfDialogue = 0;
 
     }
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Those are experimental codes before taking help from AI and those are very complicated and didn't work  */
     /*
     if(GetConversationBoxStatus() && dialogueIndex >= 2 && playerChoiceOfDialogue == 3){
     DrawText("Barista: Oh, I'm sorry to hear that. I hope things get a little better for you.", 280, 460, 28, LATTE); // Dialogue has taken from chatgpt at this moment
@@ -119,10 +148,6 @@ void Menu::conversationBox(){
          DrawText("Barista: That's alright! What would you like to order?", 280, 460, 28, LATTE);
     }
     
-    if(IsKeyPressed(KEY_BACKSPACE)){
-        CloseConversation();
-        dialogueIndex = 0;
-
-    }
+    
 */
 
