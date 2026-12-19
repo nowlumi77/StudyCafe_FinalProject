@@ -1,5 +1,4 @@
-#include <iostream>
-#include<unistd.h>
+#include <string>
 #include "assets.h"
 #include "raylib.h"
 #include "menu.h"
@@ -42,12 +41,35 @@ void Menu::DrawRectangleWindow(){
 
 */
 
+void Menu::LoadMenu(){
+    ifstream inFS;
+    string foodName;
+    string foodPrice;
+
+    inFS.open("menu.txt");
+    if(!inFS.is_open()){
+        cout << "could not open file menu.txt. " << endl;
+        return; // as void function so it will simply exits the function if file couldn't be opened. 
+    }
+
+    while(getline(inFS,foodName) && getline(inFS,foodPrice)){
+        menuNames.push_back(foodName);
+        menuPrices.push_back(foodPrice);
+    }
+    inFS.close();
+}
+
+
 void Menu::MenuBoard(){
     Rectangle menuBoard = {1120,0,400,300};
     DrawRectangleRounded(menuBoard, 0.15,10,CREAM);
     DrawText("Our Menu", 1230, 10, 35, LATTE);
-    DrawText("Latte",1170,70,25,LATTE);
-    DrawText("$4.50",1410,70,25,LATTE);
+    for(int i = 0; i < menuNames.size(); i++){
+        DrawText(menuNames.at(i).c_str(), 1170, (70 + i * 35), 25, LATTE);
+        DrawText(menuPrices.at(i).c_str(), 1410,(70 + i * 35), 25, LATTE);
+    }  
+    /*DrawText("Latte",1170,70,25,LATTE);
+    DrawText("$4.50",1410,70,25,LATTE);*/
 }
 
 void Menu::conversationBox(){

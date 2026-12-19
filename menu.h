@@ -1,7 +1,9 @@
 #ifndef MENU_H
 #define MENU_H
 #include <iostream>
+#include<unistd.h>
 #include <string>
+#include <fstream>
 #include <vector>
 #include "player.h"
 #include "furniture.h"
@@ -19,8 +21,8 @@ class Menu{
     double currentTime = 0.0;
     double elapsedTime = 0.0;
     /*This portion is entirely made with the help of chatpgt as I was struggling with syntax how to read from files*/
-    string menuNames;
-    float menuPrices;
+    vector<string> menuNames;
+    vector<string> menuPrices;
     string customerOrder;
     bool orderFound = false; 
 
@@ -32,10 +34,12 @@ class Menu{
     bool GetConversationBoxStatus(); // get the current value 
     void DrawRectangleWindow();
     void startConversation();
-    void MenuBoard();
+    void MenuBoard(); // Draw my menu board
+    void LoadMenu(); // read from menu file 
     
     
 };
+#endif
 /*
 OpenConversation() was created by chatgpt as I couldn't able to keep my conversation box open
 I asked what's wrong with my code explain after giving me menu.cpp and game.cpp IsKeyPressed part
@@ -47,7 +51,3 @@ It generated:
 4. Since the Boolean stays true, the box keeps drawing every frame."
 
 */
-
-
-
-#endif

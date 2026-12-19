@@ -7,6 +7,10 @@ void Game::backGroundImage(){
     cafeBackground = LoadTexture("cafebg.jpg");
 }
 
+void Game::MenuFileLoad(){
+    m.LoadMenu();
+}
+
 void Game::update(){
         p1.PlayerMovement();
         BeginDrawing();
@@ -17,7 +21,7 @@ void Game::update(){
         Rectangle dest   = { 0, 0, 1540, 1016 };
         DrawTexturePro(cafeBackground, source, dest, {0, 0}, 0.0f, WHITE);
         // parameters: texture, shape, destination, origin, rotation, color tint
-        //c1.RecDraw(); -> first testing purposes
+        //c1.RecDraw(); -> first testing 
         m.MenuBoard();
         p1.PlayerDraw();
         

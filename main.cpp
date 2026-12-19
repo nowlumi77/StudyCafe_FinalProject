@@ -15,6 +15,7 @@ int main() {
    /* Created an object of class Game to use functions from Game Class
     Game class made to make main.cpp file easy to read and follow */
    game.backGroundImage();
+   game.MenuFileLoad();
    while(!WindowShouldClose()){
    game.update(); // calling update function to keep the game running
    }
