@@ -24,5 +24,6 @@ add_executable(main
     furniture.cpp
     game.cpp
     menu.cpp
+    assets.cpp
 )
 target_link_libraries(main PRIVATE raylib)

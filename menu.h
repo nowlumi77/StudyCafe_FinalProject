@@ -1,7 +1,6 @@
 #ifndef MENU_H
 #define MENU_H
 #include <iostream>
-#include<unistd.h>
 #include <string>
 #include <fstream>
 #include <vector>
@@ -25,9 +24,11 @@ class Menu{
     vector<string> menuPrices;
     string customerOrder;
     bool orderFound = false; 
+    int assignedTable = 0;
 
    
     public:
+    Menu();
     void conversationBox(); // where text based conversation takes place
     void OpenConversation(); // change false --> true
     void CloseConversation();
@@ -39,6 +40,7 @@ class Menu{
     
     
 };
+
 #endif
 /*
 OpenConversation() was created by chatgpt as I couldn't able to keep my conversation box open

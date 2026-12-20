@@ -17,8 +17,21 @@
     const Color SAGE = { 107, 112, 92, 255 };
     const Color ESPRESSO = { 74, 64, 58, 255 };
     */
+    /*Used chatgpt to understand how to use external font
+    question asked: how to get external font using raylib
+    generated answer: 
+    // Font
+    extern Font cafeFont;
+    // Asset functions
+    void LoadAssets();
+    void UnloadAssets();
+    
+    */
 
- 
+    extern Font cafeFont;
+    void LoadFontAsset();
+    void UnloadFontAsset();
+
 
 
 #endif

@@ -1,10 +1,15 @@
 #include <string>
+#include <cstdlib>
+#include <ctime>
+#include<unistd.h>
 #include "assets.h"
 #include "raylib.h"
 #include "menu.h"
 using namespace std;
 
-
+Menu::Menu(){
+    srand(time(0));
+}
 void Menu::OpenConversation(){
     IsConvBoxOpen = true;
 }
@@ -18,7 +23,7 @@ bool Menu::GetConversationBoxStatus(){
 
 void Menu::startConversation(){
 
-    DrawText("Press C to start conversation", 940, 495, 20, WHITE);
+    DrawTextEx(cafeFont,"Press C to start conversation", {940, 495}, 30, 1, WHITE);
           if(IsKeyPressed(KEY_C)){
                 OpenConversation();
           }
@@ -63,12 +68,17 @@ void Menu::LoadMenu(){
 void Menu::MenuBoard(){
     Rectangle menuBoard = {1120,0,400,300};
     DrawRectangleRounded(menuBoard, 0.15,10,CREAM);
-    DrawText("Our Menu", 1230, 10, 35, LATTE);
+    DrawTextEx(cafeFont,"Our Menu", {1250, 10}, 45 ,1, LATTE);
     for(int i = 0; i < menuNames.size(); i++){
-        DrawText(menuNames.at(i).c_str(), 1170, (70 + i * 35), 25, LATTE);
-        DrawText(menuPrices.at(i).c_str(), 1410,(70 + i * 35), 25, LATTE);
+        DrawTextEx(cafeFont, menuNames.at(i).c_str(), {1170, (70 + i * 35)}, 30, 1, LATTE);
+        DrawTextEx(cafeFont, menuPrices.at(i).c_str(), {1410,(70 + i * 35)} , 30, 1, LATTE);
     }  
-    /*DrawText("Latte",1170,70,25,LATTE);
+    /*Asked Chatgpt: how to print vector values on the y cooridinates separately
+     generated answer: (70 + i * 35)
+    
+    */ 
+    /* Test process before input file
+    DrawText("Latte",1170,70,25,LATTE);
     DrawText("$4.50",1410,70,25,LATTE);*/
 }
 
@@ -102,8 +112,10 @@ void Menu::conversationBox(){
                 playerChoiceOfDialogue = 3;
                 dialogueIndex = 2; 
             }
+    
+    }
     /*------------------------------------Customer choose an option first and it shows on the window----------------------------------------------------------------*/
-    }else if(dialogueIndex == 2){
+    else if(dialogueIndex == 2){
         if(playerChoiceOfDialogue == 1){
                 DrawText("Customer:  I am good. Thanks!", 260, 660, 28, SAGE);    
             } 
@@ -114,8 +126,10 @@ void Menu::conversationBox(){
                 DrawText("Customer:  I am not feeling well.", 260, 660, 28, SAGE);
             }
             DrawText("Enter to Continue OR Backspace to Exit", 920,875,20,LATTE);
+        }
+
     /*-------------------------------------------Stage 2: Barista Responds----------------------------------------------------------------------------------------*/
-    }else if(dialogueIndex == 3){
+    else if(dialogueIndex == 3){
         if(playerChoiceOfDialogue == 3){
             DrawText("Barista: Oh, I'm sorry to hear that. I hope things get a little better for you.", 260, 660, 28, LATTE);
             DrawText("Maybe a treat can uplift you mood! What do you like to have?", 260, 690,28, LATTE);
@@ -124,9 +138,80 @@ void Menu::conversationBox(){
         }
         DrawText("Enter to Continue OR Backspace to Exit", 920,875,20,LATTE);
     }
-    /*Enter button to move forward with dialogue boxes*/
+    /*-------------------------------------------Stage 3: User Input----------------------------------------------------------------------------------------*/
+    else if(dialogueIndex == 4){
+
+        DrawText("Write down your order(Press delete button to write again): ", 260, 660, 28, LATTE);
+        DrawText("Enter to Continue OR Backspace to Exit", 920,875,20,LATTE);
+        int words = GetCharPressed();
+
+        while(words > 0){
+            customerOrder = customerOrder + static_cast<char>(words);
+            words = GetCharPressed();
+        }
+        DrawText(customerOrder.c_str(), 260, 690, 28, SAGE);
+        
+        if(IsKeyPressed(KEY_DELETE) && !customerOrder.empty()){
+            customerOrder.pop_back();
+        }
+    }
+     /*-------------------------------------------Stage 4: Barista checks and responds----------------------------------------------------------------------------------------*/
+
+    else if(dialogueIndex == 5){
+
+        for(int i = 0; i < menuNames.size(); i++){
+            // checks with file data whether the food is available or not
+            if(customerOrder == menuNames.at(i)){
+                orderFound = true; 
+                /*Asked chagpt how to keep trace of whether food is available or not
+                    generated answer: create a bool variable!
+                */
+                break;
+            }
+        }
+
+    if(orderFound){
+        if(assignedTable == 0){
+                 assignedTable = rand() % 7 + 1;
+        } 
+        /*This part is taken from chatgpt as I couldn't understand why my random function was working nonstop
+        Question asked: what's wrong
+        Generated Answer: 
+        - Initially, assignedTable is 0.
+        - The program randomly chooses a table.
+        - The variable stores that number.
+        - On the next frame, it won't generate another number because assignedTable is no longer 0.
+        */
+       
+        DrawText("Barista: Oh, great choice!", 260, 660, 28, LATTE);
+        DrawText("Your order will be ready within five minutes.", 260, 690, 28, LATTE);
+        DrawText(TextFormat("Yo can take Table Number %d. It is empty!",assignedTable), 260, 720, 28, LATTE);
+        DrawText("Press Enter to close the conversation.", 260, 750, 28, LATTE);
+        if(IsKeyPressed(KEY_ENTER)){
+            CloseConversation();
+            dialogueIndex = 0;
+            playerChoiceOfDialogue = 0;
+            assignedTable = 0;
+            customerOrder.clear();
+            return;
+        }
+        
+    }else{
+        DrawText("Barista: Sorry, we don't have that on the menu.", 260, 720, 28, LATTE);
+        DrawText("Please try something else!", 260, 750, 28, LATTE);
+        DrawText("Press Enter to try again(Press N to write again).", 260, 780, 28, LATTE);
+        DrawText("Enter to Continue OR Backspace to Exit", 920,875,20,LATTE);
+    }
+    
+        if (IsKeyPressed(KEY_N))
+    {
+        customerOrder.clear();
+        dialogueIndex = 4;
+    }
+    }
+    /*----------------------------------Enter button to move forward with dialogue boxes*--------------------------------------------------------------------*/
     if(IsKeyPressed(KEY_ENTER)){
-        if(dialogueIndex == 0 || dialogueIndex == 2 || dialogueIndex == 3){
+        if(dialogueIndex == 0 || dialogueIndex == 2 || dialogueIndex == 3 || dialogueIndex == 4 || dialogueIndex == 5){
             dialogueIndex++;
         }  
     }

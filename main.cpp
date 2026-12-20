@@ -1,5 +1,6 @@
 #include <iostream>
 #include "raylib.h"
+#include "assets.h"
 #include "game.h"
 using namespace std;
 
@@ -16,10 +17,12 @@ int main() {
     Game class made to make main.cpp file easy to read and follow */
    game.backGroundImage();
    game.MenuFileLoad();
+   LoadFontAsset();
    while(!WindowShouldClose()){
    game.update(); // calling update function to keep the game running
    }
    game.unloadImage();
+   UnloadFontAsset();
    CloseWindow();
    return 0;
 }
