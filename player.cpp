@@ -37,7 +37,12 @@ void Player::PlayerMovement(){
         if(IsKeyDown(KEY_UP)){playerY -= 5;}
         if(IsKeyDown(KEY_DOWN)){playerY += 5;}
         //--------------------------------------------
-        
+        // --------------------------Stopping character from going outside the window----------------------------------------------------------
+        if(playerX < 50){playerX = 50;}
+        if(playerX > 1490){playerX = 1490;} // substracting width - radius;
+        if(playerY < 50){playerY = 50;}
+        if(playerY > 966){playerY = 966;} // substracting height - radius;
+
         
 }
 void Player::PlayerDraw(){
