@@ -31,12 +31,12 @@ void Game::Music(){
         PlayMusicStream(cafeMusic.at(0));
     }
 
-    if (IsKeyPressed(KEY_ONE))
+    if (IsKeyPressed(KEY_N))
     {
         ResumeMusicStream(cafeMusic.at(0));
         IsMusicOn = true;
     }
-    else if (IsKeyPressed(KEY_ZERO))
+    else if (IsKeyPressed(KEY_M))
     {
         PauseMusicStream(cafeMusic.at(0));
         IsMusicOn = false;
@@ -59,8 +59,8 @@ void Game::update(){
         DrawTexturePro(cafeBackground, source, dest, {0, 0}, 0.0f, WHITE);
         // parameters: texture, shape, destination, origin, rotation, color tint
         //c1.RecDraw(); -> first testing 
-        DrawTextEx(cafeFont,"Press 1 - Music ON", {1290, 370}, 30, 1,CREAM);
-        DrawTextEx(cafeFont,"Press 0 - Music OFF",{1290, 400}, 30, 1, CREAM);
+        DrawTextEx(cafeFont,"Press N - Music ON", {1290, 370}, 30, 1,CREAM);
+        DrawTextEx(cafeFont,"Press M - Music OFF",{1290, 400}, 30, 1, CREAM);
         m.MenuBoard();
         p1.PlayerDraw();
         
