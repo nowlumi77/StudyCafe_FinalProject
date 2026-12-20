@@ -1,6 +1,8 @@
 #ifndef ASSETS_H
 #define ASSETS_H
+#include <vector>
 #include "raylib.h"
+using namespace std;
 
 
 // Color Palette
@@ -31,6 +33,24 @@
     extern Font cafeFont;
     void LoadFontAsset();
     void UnloadFontAsset();
+
+    extern vector<Music> cafeMusic;
+    /*
+    Asked Chatgpt: How to add music using raylib function and where can I find free music in summary
+    Generated answer: 
+    . Finding the right Raylib functions: We identify the music-related functions you need:
+    - LoadMusicStream() — loads an audio file.
+    - PlayMusicStream() — starts playing the music.
+    - PauseMusicStream() — pauses it.
+    - ResumeMusicStream() — continues paused music.
+    - UpdateMusicStream() — keeps the music stream playing properly.
+    - UnloadMusicStream() — frees the music when the game closes.
+    2. Organizing the music files: You download six background tracks from the YouTube Audio Library and place them in your project's assets/music folder.
+    
+    */
+
+    void LoadMusicAssets();
+    void UnloadMusicAssets();
 
 
 
